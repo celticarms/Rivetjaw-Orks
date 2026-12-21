@@ -1,4 +1,4 @@
-# Rivetjaw Orks 0.2.1
+# Rivetjaw Orks 0.3.3
 
 A hostile Dropnauts faction built around salvage crews, fast cleaver charges and a hunt for a named Warboss. Each crew welds a pair of jaws onto whatever still runs. Look for red armour, yellow shoulder plates and green triangles on the galaxy map.
 
@@ -12,6 +12,14 @@ A hostile Dropnauts faction built around salvage crews, fast cleaver charges and
 
 **Existing campaigns** keep their owners. With code allowed and no Rivetjaw territory, one crew hunts in a Raider system, then looks for a Lost or Frontier system if needed. Home systems, anchors and systems with established outposts are excluded when choosing the destination. If none qualify, the board will be empty. Start a new campaign for faction territory.
 
+## Intercepting the Grindstone Rok
+
+Hold orbit over the planet shown on **Ctrl+Shift+O** until the countdown ends. The Rok arrives alone. About ten seconds after weapons go live, two Snagtooth fighters launch from its hangar. The Rok can launch another pair every 24 seconds, up to **six active fighters**. With an intact hangar and no losses, all three pairs will be airborne within the first minute. A damaged hangar slows the cycle.
+
+Each Snagtooth has 90 hull, twin guns and a fast strafing attack. Target the Rok’s **Hangar** to stop replacements. Fighters already in flight keep attacking. Destroy the Rok to stop the landing. Withdrawing while it survives lets the Orks land.
+
+Rivetjaw worlds and army victories increase Waaagh strength. Expect faster launches between invasions, more armies and heavier ground attacks. Kill a local Warboss to break his crew’s hold on its conquests. Existing garrisons may remain. A powered Soylent machine accepts fallen Orks, including the Warboss.
+
 ## Drawing out a Warboss
 
 | Stage | Trigger | What to expect |
@@ -20,7 +28,7 @@ A hostile Dropnauts faction built around salvage crews, fast cleaver charges and
 | Gun mob | Five Rivetjaw deaths in the system | Up to eight on Recruit. Find the yellow shoulder plates and the rocket packs first. |
 | Warboss | Twelve deaths in total | One named boss with up to seven escorts on Recruit. Track his remaining HP on the board. |
 
-Veteran adds two escorts and Ironclad adds four to each group. Crowded or obstructed approaches can reduce the number that gets through. The first two stages send another party every 90 seconds until you cross the next threshold. A new stage gives you 30 seconds to regroup. Killing the local garrison early can advance the stage while the initial two-minute clock runs.
+The table shows starting numbers. Each Waaagh rank above Scrap Mob adds two attackers and cuts ten seconds off the 90-second interval between parties. Veteran adds another two escorts and Ironclad adds four. Crowded or obstructed approaches can reduce the number that gets through. A new stage gives you 30 seconds to regroup. Killing the local garrison early can advance the stage while the initial two-minute clock runs.
 
 The hunt clock runs while a squad member is outside. It pauses for normal waves, extraction, indoor maps and time away. The initial delay applies only to hunt parties. The system's garrison, other enemies and orbital raids keep their own schedules.
 
@@ -46,7 +54,9 @@ The two vehicles belong to regular Rivetjaw forces. The timed hunt parties trave
 
 Rivetjaw adapts the encounter clock, seeded wave rolls, boss tracking and field guide from Voraxis Hive 1.0.11. It runs independently or alongside the Hive. Its own data lives under `local.rivetjaw`, and hunt progress is stored in `mod:local.rivetjaw:hunts`. The mod adds no landing sites and makes no changes to the player's squad or orbital raid settings.
 
-Version 0.2.1 updates compatibility with Steam build 27560714 (`0.1.0+20261220.2320.0f1964a3`). The loader and campaign initialization were checked offline. Hunt and Waaagh save fields keep their existing names. After upgrading, open **Ctrl+Shift+O** and look for the Waaagh points and Grindstone Rok status.
+Version 0.3.3 targets Steam build 27560714 (`0.1.0+20261220.2320.0f1964a3`). It shortens the Skid Truck’s exhausts and rear roof overhang to clear the rotating turret. Weapon reach and vehicle stats are unchanged. Hunt and Waaagh save fields keep their existing names. The game tracks launched fighters in the orbital encounter. After upgrading, check code permission and open **Ctrl+Shift+O** to see the Waaagh points, Rok status and fighter count during interception.
+
+The ships, vehicles and weapons use rounded Blender meshes and smooth shading. The Rok has a sculpted rock hull, and the Snagtooth has a bubble canopy and twin turbine intakes. The seven infantry roles wear curved armour on the game’s animated bodies. With scripts off or the prop builder unavailable, Dropnauts uses the simpler JSON models.
 
 Galaxy war and orbital encounters rely on private game functions. If the game module or its exports are unfamiliar, the mod skips those features and warns you. The faction data and local hunt code still load. Tactical arrivals, enemy spawning and the board also use game internals that may change. Check **Mods → Show Problems** after an update.
 

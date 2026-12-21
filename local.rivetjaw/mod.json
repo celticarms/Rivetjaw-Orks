@@ -1,13 +1,13 @@
 {
   "id": "local.rivetjaw",
   "name": "Rivetjaw Orks",
-  "version": "0.2.1",
+  "version": "0.3.3",
   "api": 2,
   "requires": {
     "api": 2,
     "caps": ["table:OUTFITS", "table:FACTIONS", "table:ENEMY_VEHICLES", "table:FACTION_GARB", "table:ROSTER_GARB"]
   },
   "seedMode": "pool",
-  "description": "Rivetjaw Orks take planets, fight rival armies and build a Waaagh! Allow code for conquest, Warboss hunts and orbital battles against the engine-driven Grindstone Rok. Ctrl+Shift+O opens the war board.",
+  "description": "Rivetjaw Orks take planets and build a Waaagh! Intercept the Grindstone Rok before its Snagtooth fighters swarm your ship. Allow code for conquest, Warboss hunts and orbital combat. Ctrl+Shift+O opens the war board.",
   "script": "main.js"
 }

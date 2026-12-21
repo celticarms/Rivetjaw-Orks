@@ -1,6 +1,8 @@
 // Rivetjaw campaign expansion. The campaign stores only IDs, counters and
 // former owners. Native armies handle their own travel, sieges and battles.
 export const mob='local.rivetjaw:mob',rok='local.rivetjaw:rok'
+export const fighter='local.rivetjaw:snagtooth'
+export const fighterCap=6
 export const warKey='mod:local.rivetjaw:waaagh',huntsKey='mod:local.rivetjaw:hunts'
 export const titles=['Scrap Mob','Warband','Waaagh!','Great Waaagh!']
 export const ranks=[0,6,14,25]
@@ -62,7 +64,8 @@ export async function bindings(api){
        typeof refresh!=='function'||refresh.length!==1||typeof feud!=='function'||feud.length!==3||
        typeof space()?.start!=='function')
       throw Error('Incompatible galaxy or orbital combat exports in '+file)
-    return {war,refresh,ships,feud,space}
+    const forge=Object.values(m).find(x=>typeof x?.getRecipe==='function'&&typeof x?.registerRecipe==='function')
+    return {war,refresh,ships,feud,space,forge}
   }catch(error){
     api.warn('Waaagh disabled on this build. '+error.message)
     return null
@@ -71,8 +74,14 @@ export async function bindings(api){
 
 export function conquest(api,{war,refresh,ships,feud,space},makeHunt){
   const factions=api.getTable('FACTIONS')
+  // The native carrier clock owns launch timing, hangar damage, the parent
+  // link and replacement of losses. Encounter creation only supplies a Rok.
+  ships[fighter]={name:'Snagtooth',prop:fighter,bbox:[24,8,23],hp:90,speed:166,turn:1.78,
+    ai:'strafe',small:true,evasion:.28,gun:{range:515,dmg:4,rof:.65,acc:.42,guns:2},
+    salvage:6,bounty:7,rep:.5}
   ships[rok]={name:'Grindstone Rok',prop:rok,bbox:[107,76,74],hp:2050,speed:27,turn:.17,
     capital:true,ai:'standoff',pref:495,evasion:.025,gun:{range:805,dmg:13,rof:1.25,acc:.45,guns:4},
+    launch:{cls:fighter,wing:2,every:24,max:fighterCap},
     salvage:88,bounty:125,rep:4}
   const note=(c,s,p,msg)=>war.warNote(c,'world','Rivetjaw • '+msg,s?.id,true,p?.id,false,{faction:mob})
   const guarded=new WeakSet()

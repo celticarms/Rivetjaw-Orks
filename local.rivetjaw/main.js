@@ -1,7 +1,8 @@
 // Rivetjaw Orks. The native faction, crews and vehicles work without this file.
 // Adapted from Voraxis Hive 1.0.11 sections 1, 5, 9, 13 and 14. Each system
 // has a saved escalation clock. Galaxy and orbital rules are in waaagh.js.
-import {bindings,conquest,warKey,huntsKey as field,mob,titles,ranks} from './waaagh.js'
+import {bindings,conquest,warKey,huntsKey as field,mob,titles,ranks,fighter,fighterCap,rok} from './waaagh.js'
+import {installMeshes} from './meshes.js'
 const ns='local.rivetjaw', bossRole=ns+':boss'
 const bosses=['Grubba Tankbiter','Druz Brakejaw','Oggit Sootlug','Krukk Nailgob','Zagga Gutplate','Bregga Geargrin']
 const stages=['Scrap scouts','Gun mob','Warboss']
@@ -97,6 +98,7 @@ function arrivals(g,leader,roll){
 
 export default async function setup(api){
   const core=typeof document==='undefined'?null:await bindings(api)
+  if(core)await installMeshes(api,core.forge)
   api.registerCampaignField('hunts',()=>null)
   if(core)api.registerCampaignField('waaagh',()=>null)
   const front=core?conquest(api,core,newFront):null
@@ -233,6 +235,14 @@ function huntBoard(warAvailable){
         'Intercept in orbit in '+time(f.left))+'\n'+(dest?.name||f.to)+'  /  '+(sys?.name||f.system):
         a.launch?'Grindstone Rok   ·   Launch in '+time(a.launch):'Grindstone Rok   ·   No open route'
       header=strength+'\n'+stats+'\n\n'+message
+      if(a.ship?.battle!=null){
+        const foes=c.encounter?.foes||[]
+        const carrier=foes.find(u=>u.cls===rok)
+        const live=foes.filter(u=>u.cls===fighter&&u.alive&&!u.fled).length
+        header+='\nSnagtooth fighters  '+live+' / '+fighterCap
+        if(carrier&&!carrier.alive)header+='  ·  Rok destroyed'
+        else if(carrier?.sys?.hangar===0)header+='  ·  Hangar disabled'
+      }
     }
     if(summary.textContent!==header)summary.textContent=header
     const data=c[field].map(h=>{
@@ -273,6 +283,7 @@ function huntBoard(warAvailable){
     box.append(button,el('strong','RIVETJAW ORKS','color:#c3e575;font-size:17px;letter-spacing:1px'),
       el('div','WAAAGH!   /   WARBOSS HUNTS','font-size:11px;letter-spacing:2px'),summary,rows,
       el('div','Hold orbit over the target to intercept the Rok. On the ground, five kills call the gun mob. Twelve draw out the boss. Kill him to free his conquests in the system.',''),
+      el('div','The Rok launches Snagtooths in pairs, up to '+fighterCap+' at once. Disable its hangar to stop replacements.','margin-top:8px;color:#ffce72'),
       el('div','Hunt clocks run outdoors at FOBs and settlements between waves. The Rok travels on campaign time.','margin-top:9px;color:#b5bfba'))
     for(const k of ['pointerdown','pointerup','mousedown','mouseup','wheel','click','contextmenu'])box.addEventListener(k,ev=>ev.stopPropagation())
     document.body.append(box)
@@ -286,8 +297,10 @@ function huntBoard(warAvailable){
     draw()
   }
   board.refresh=campaign=>{
-    if(!box||campaign!==c||second===Math.floor(c.time))return
-    second=Math.floor(c.time)
+    if(!box||campaign!==c)return
+    const stamp=c.encounter?'battle '+Math.floor(c.encounter.t):Math.floor(c.time)
+    if(second===stamp)return
+    second=stamp
     draw()
   }
   return board

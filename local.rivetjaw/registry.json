@@ -3,7 +3,7 @@
     "id": "local.rivetjaw:popperModel",
     "name": "Tin Popper",
     "bbox": [
-      0.48,
+      0.53,
       0.33,
       0.18
     ],
@@ -18,7 +18,7 @@
     "id": "local.rivetjaw:hatchetModel",
     "name": "Hook Cleaver",
     "bbox": [
-      1.09,
+      1.1,
       0.58,
       0.21
     ],
@@ -78,7 +78,7 @@
     "id": "local.rivetjaw:crusherModel",
     "name": "Axle Hammer",
     "bbox": [
-      1.36,
+      1.39,
       0.58,
       0.36
     ],
@@ -108,7 +108,7 @@
     "id": "local.rivetjaw:skidTurret",
     "name": "Skid Truck turret",
     "bbox": [
-      2.43,
+      2.48,
       1.25,
       1.25
     ],
@@ -125,7 +125,7 @@
     "bbox": [
       6.88,
       2.69,
-      3.67
+      3.71
     ],
     "worlds": [
       "units-hostile",
@@ -138,7 +138,7 @@
     "id": "local.rivetjaw:kilnTurret",
     "name": "Kiln Tank turret",
     "bbox": [
-      4.55,
+      4.66,
       1.25,
       2.1
     ],
@@ -154,8 +154,23 @@
     "name": "Grindstone Rok",
     "bbox": [
       107,
-      76,
+      77,
       74
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:snagtooth",
+    "name": "Snagtooth",
+    "bbox": [
+      24,
+      8,
+      23
     ],
     "worlds": [
       "units-hostile",
