@@ -1,0 +1,155 @@
+[
+  {
+    "table": "CULTURES",
+    "add": {
+      "local.rivetjaw:mob": {
+        "label": "Rivetjaw",
+        "first": [
+          "Bogruk",
+          "Dagg",
+          "Oggit",
+          "Snarra",
+          "Krukk",
+          "Gib",
+          "Urzog",
+          "Zagga",
+          "Rukk",
+          "Grint",
+          "Grubba",
+          "Bregga",
+          "Druz",
+          "Skiv",
+          "Rok",
+          "Gorra"
+        ],
+        "last": [
+          "Tankbiter",
+          "Sootlug",
+          "Clank",
+          "Spanner",
+          "Gutplate",
+          "Ashhide",
+          "Splitgear",
+          "Hookfist",
+          "Nailgob",
+          "Tinlick",
+          "Oilboot",
+          "Brakejaw",
+          "Blowtorch",
+          "Grinder",
+          "Beltfed",
+          "Geargrin"
+        ]
+      }
+    }
+  },
+  {
+    "table": "ROSTERS",
+    "add": {
+      "local.rivetjaw:mob": {
+        "name": "Rivetjaw Orks",
+        "faction": "local.rivetjaw:mob",
+        "profile": "raiders",
+        "garb": "local.rivetjaw:shooterRig",
+        "aggression": 1.18,
+        "landerChance": 0.18,
+        "names": [
+          "Rivet",
+          "Brawler",
+          "Wrecker",
+          "Lug",
+          "Scrapper"
+        ],
+        "weights": {
+          "local.rivetjaw:runt": 2.8,
+          "local.rivetjaw:cleaver": 4.4,
+          "local.rivetjaw:shooter": 3.7,
+          "local.rivetjaw:gunner": 1.35,
+          "local.rivetjaw:rocketeer": 0.78,
+          "local.rivetjaw:breaker": 1.05
+        },
+        "paint": {
+          "hFatigue": 6858296,
+          "hArmor": 3422266,
+          "hHood": 8398621,
+          "hBand": 15050535,
+          "hRust": 10039589,
+          "hMetal": 7108475,
+          "visor": 16736038
+        },
+        "vehicles": [
+          "local.rivetjaw:skid",
+          "local.rivetjaw:kiln"
+        ],
+        "drones": [],
+        "air": [],
+        "airChance": 0
+      }
+    }
+  },
+  {
+    "table": "ROSTER_GARB",
+    "add": {
+      "local.rivetjaw:mob": "local.rivetjaw:shooterRig"
+    }
+  },
+  {
+    "table": "FACTION_GARB",
+    "add": {
+      "local.rivetjaw:mob": "local.rivetjaw:shooterRig"
+    }
+  },
+  {
+    "table": "LIVERIES",
+    "add": {
+      "local.rivetjaw:mob": {
+        "k": "local.rivetjaw:mob",
+        "name": "Rivetjaw",
+        "base": 11350047,
+        "base2": 3422266,
+        "acc": 15050535,
+        "cloth": 6572849,
+        "lamp": 16768663,
+        "mark": "ring",
+        "code": "RJ",
+        "pat": "band",
+        "rust": 0.37,
+        "haz": true,
+        "kit": "reaver"
+      }
+    }
+  },
+  {
+    "table": "GALAXY_KIT",
+    "add": {
+      "local.rivetjaw:mob": "reaver"
+    }
+  },
+  {
+    "table": "FACTIONS",
+    "add": {
+      "local.rivetjaw:mob": {
+        "name": "Rivetjaw Orks",
+        "short": "Rivetjaw",
+        "glyph": "triangle",
+        "col": "#9fce42",
+        "roster": "local.rivetjaw:mob",
+        "culture": "local.rivetjaw:mob",
+        "aggression": 0.87,
+        "rep0": -65,
+        "trades": false,
+        "bribable": false,
+        "info": "Rivetjaw crews strip derelicts down to the rivets. The loudest engine gets the first plate. The biggest jaw gets the keys.",
+        "galaxy": {
+          "systems": 3,
+          "from": [
+            "lost",
+            "raiders",
+            "frontier"
+          ],
+          "like": "raiders"
+        }
+      }
+    }
+  }
+]

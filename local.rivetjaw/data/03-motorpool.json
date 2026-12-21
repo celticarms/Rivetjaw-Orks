@@ -1,0 +1,57 @@
+{
+  "table": "ENEMY_VEHICLES",
+  "add": {
+    "local.rivetjaw:skid": {
+      "label": "Skid Truck",
+      "chassis": "buggy",
+      "props": {
+        "hull": "local.rivetjaw:skidHull",
+        "turret": "local.rivetjaw:skidTurret"
+      },
+      "mount": {
+        "x": -1.157,
+        "y": 1.764
+      },
+      "bbox": [
+        5.39,
+        3.01,
+        2.95
+      ],
+      "hp": 295,
+      "armour": 4,
+      "speed": 8.5,
+      "threat": 4,
+      "unlock": 2,
+      "weapon": "vMg",
+      "carries": 2,
+      "fallback": "local.rivetjaw:gunner",
+      "info": "Six wheels, twin barrels and a pair of hitchhikers."
+    },
+    "local.rivetjaw:kiln": {
+      "label": "Kiln Tank",
+      "chassis": "tank",
+      "props": {
+        "hull": "local.rivetjaw:kilnHull",
+        "turret": "local.rivetjaw:kilnTurret"
+      },
+      "mount": {
+        "x": 0.104,
+        "y": 1.916
+      },
+      "bbox": [
+        6.88,
+        3.16,
+        3.67
+      ],
+      "hp": 720,
+      "armour": 12,
+      "speed": 4.1,
+      "threat": 8,
+      "unlock": 5,
+      "weapon": "vCannon",
+      "weapon2": "vMg",
+      "fallback": "local.rivetjaw:breaker",
+      "info": "A foundry on tracks with a heavy cannon and coaxial machine gun."
+    }
+  }
+}

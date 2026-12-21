@@ -1,0 +1,201 @@
+[
+  {
+    "table": "WDEF",
+    "add": {
+      "local.rivetjaw:popper": {
+        "$like": "hSmg",
+        "prop": "local.rivetjaw:popperModel",
+        "sfx": "smg",
+        "eff": 9,
+        "range": 17,
+        "dmg": 17,
+        "ap": 0,
+        "acc": 0.33,
+        "burstN": 4,
+        "autoN": [
+          4,
+          6
+        ],
+        "tracer": 16042563
+      },
+      "local.rivetjaw:hatchet": {
+        "$like": "hBlade",
+        "prop": "local.rivetjaw:hatchetModel",
+        "eff": 2.05,
+        "range": 2.05,
+        "dmg": 40,
+        "ap": 2,
+        "acc": 0.83,
+        "matDmg": 21,
+        "rof": 0.88,
+        "cdSingle": 0.88,
+        "gap": 0.88,
+        "tracer": 0
+      },
+      "local.rivetjaw:rattler": {
+        "$like": "hRifle",
+        "prop": "local.rivetjaw:rattlerModel",
+        "sfx": "battleRifle",
+        "eff": 17,
+        "range": 28,
+        "dmg": 27,
+        "ap": 1,
+        "acc": 0.43,
+        "burstN": 5,
+        "autoN": [
+          6,
+          9
+        ],
+        "gap": 1.31,
+        "rof": 0.104,
+        "tracer": 16755000
+      },
+      "local.rivetjaw:mauler": {
+        "$like": "hMg",
+        "prop": "local.rivetjaw:maulerModel",
+        "sfx": "lmg",
+        "eff": 23,
+        "range": 35,
+        "dmg": 24,
+        "ap": 2,
+        "acc": 0.38,
+        "burstN": 8,
+        "autoN": [
+          9,
+          14
+        ],
+        "gap": 1.58,
+        "rof": 0.084,
+        "supp": 0.16,
+        "tracer": 16748855
+      },
+      "local.rivetjaw:pipebomb": {
+        "$like": "hRocket",
+        "prop": "local.rivetjaw:pipebombModel",
+        "sfx": "launcher",
+        "eff": 24,
+        "range": 34,
+        "dmg": 43,
+        "ap": 10,
+        "acc": 0.48,
+        "rof": 6,
+        "cdSingle": 6,
+        "gap": 6,
+        "tracer": 16760130
+      },
+      "local.rivetjaw:crusher": {
+        "$like": "hBlade",
+        "prop": "local.rivetjaw:crusherModel",
+        "eff": 2.45,
+        "range": 2.45,
+        "dmg": 74,
+        "ap": 5,
+        "acc": 0.9,
+        "matDmg": 56,
+        "rof": 1.38,
+        "cdSingle": 1.38,
+        "gap": 1.38,
+        "tracer": 0
+      }
+    }
+  },
+  {
+    "table": "WEAPONS",
+    "patch": {
+      "local.rivetjaw:hatchet": {
+        "melee": true
+      },
+      "local.rivetjaw:crusher": {
+        "melee": true
+      },
+      "local.rivetjaw:pipebomb": {
+        "at": 3,
+        "blast": 0.4,
+        "blastR": 3
+      }
+    }
+  },
+  {
+    "table": "WINFO",
+    "add": {
+      "local.rivetjaw:popper": {
+        "cls": "Machine pistol",
+        "model": "Tin Popper",
+        "maker": "Rivetjaw yard",
+        "cal": "8 mm",
+        "kg": 2.8,
+        "act": "Blowback",
+        "side": "hostile",
+        "d": [
+          "Made from a cut-down stamping press.",
+          "Runts work the flanks while the bigger Orks close."
+        ]
+      },
+      "local.rivetjaw:hatchet": {
+        "cls": "Melee",
+        "model": "Hook Cleaver",
+        "maker": "Rivetjaw yard",
+        "cal": "Leaf spring",
+        "kg": 5.2,
+        "act": "Hooked edge",
+        "side": "hostile",
+        "d": [
+          "Ground from a truck spring.",
+          "It catches a plate edge at two metres."
+        ]
+      },
+      "local.rivetjaw:rattler": {
+        "cls": "Drum rifle",
+        "model": "Yard Rattler",
+        "maker": "Rivetjaw yard",
+        "cal": "12 mm",
+        "kg": 7.1,
+        "act": "Open bolt",
+        "side": "hostile",
+        "d": [
+          "An oil drum feeds five noisy shots at a time.",
+          "Engage beyond 28 metres."
+        ]
+      },
+      "local.rivetjaw:mauler": {
+        "cls": "Machine gun",
+        "model": "Twin Mauler",
+        "maker": "Rivetjaw yard",
+        "cal": "12 mm",
+        "kg": 15.2,
+        "act": "Twin feed",
+        "side": "hostile",
+        "d": [
+          "Two barrels share a badly bent feed tray.",
+          "Break line of sight to avoid the long burst."
+        ]
+      },
+      "local.rivetjaw:pipebomb": {
+        "cls": "Rocket launcher",
+        "model": "Boiler Tube",
+        "maker": "Rivetjaw yard",
+        "cal": "90 mm",
+        "kg": 11.2,
+        "act": "Single tube",
+        "side": "hostile",
+        "d": [
+          "Look for three red warheads on the carrier’s pack.",
+          "Keep vehicles away from clustered infantry."
+        ]
+      },
+      "local.rivetjaw:crusher": {
+        "cls": "Melee",
+        "model": "Axle Hammer",
+        "maker": "Rivetjaw yard",
+        "cal": "Forged axle",
+        "kg": 18.4,
+        "act": "Impact",
+        "side": "hostile",
+        "d": [
+          "The whole axle swings with the head.",
+          "Draw the wielder into crossfire before it reaches the line."
+        ]
+      }
+    }
+  }
+]

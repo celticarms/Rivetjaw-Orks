@@ -1,0 +1,167 @@
+[
+  {
+    "id": "local.rivetjaw:popperModel",
+    "name": "Tin Popper",
+    "bbox": [
+      0.48,
+      0.33,
+      0.18
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:hatchetModel",
+    "name": "Hook Cleaver",
+    "bbox": [
+      1.09,
+      0.58,
+      0.21
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:rattlerModel",
+    "name": "Yard Rattler",
+    "bbox": [
+      1.16,
+      0.34,
+      0.25
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:maulerModel",
+    "name": "Twin Mauler",
+    "bbox": [
+      1.39,
+      0.34,
+      0.32
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:pipebombModel",
+    "name": "Boiler Tube",
+    "bbox": [
+      1.45,
+      0.47,
+      0.27
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:crusherModel",
+    "name": "Axle Hammer",
+    "bbox": [
+      1.36,
+      0.58,
+      0.36
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:skidHull",
+    "name": "Skid Truck hull",
+    "bbox": [
+      5.39,
+      2.7,
+      2.95
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:skidTurret",
+    "name": "Skid Truck turret",
+    "bbox": [
+      2.43,
+      1.25,
+      1.25
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:kilnHull",
+    "name": "Kiln Tank hull",
+    "bbox": [
+      6.88,
+      2.69,
+      3.67
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:kilnTurret",
+    "name": "Kiln Tank turret",
+    "bbox": [
+      4.55,
+      1.25,
+      2.1
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  },
+  {
+    "id": "local.rivetjaw:rok",
+    "name": "Grindstone Rok",
+    "bbox": [
+      107,
+      76,
+      74
+    ],
+    "worlds": [
+      "units-hostile",
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false
+  }
+]
