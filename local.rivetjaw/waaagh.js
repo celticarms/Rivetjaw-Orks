@@ -30,6 +30,7 @@ export function record(){
 // The boot asset identifies the complete set of private exports. An old key
 // can still exist on a newer build with a different meaning.
 const builds={
+  'boot-CrqmEBoS.js':m=>({ships:m.XH,unit:m.i5,refresh:m.Ql,feud:m.lS,factions:m.kh}), // Steam 27638004
   'boot-edMHXMsK.js':m=>({ships:m.W3,unit:m.hS,refresh:m.O$,feud:m.ly,factions:m.jZ}), // Steam 27560714
   'boot-C3iwc6_q.js':m=>({ships:m.VK,unit:m.hM,refresh:m.OJ,feud:m.lr,factions:m.jR}) // 0bd3b852
 }

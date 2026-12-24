@@ -1,4 +1,4 @@
-# Rivetjaw Orks 0.3.3
+# Rivetjaw Orks 0.3.4
 
 A hostile Dropnauts faction built around salvage crews, fast cleaver charges and a hunt for a named Warboss. Each crew welds a pair of jaws onto whatever still runs. Look for red armour, yellow shoulder plates and green triangles on the galaxy map.
 
@@ -54,7 +54,7 @@ The two vehicles belong to regular Rivetjaw forces. The timed hunt parties trave
 
 Rivetjaw adapts the encounter clock, seeded wave rolls, boss tracking and field guide from Voraxis Hive 1.0.11. It runs independently or alongside the Hive. Its own data lives under `local.rivetjaw`, and hunt progress is stored in `mod:local.rivetjaw:hunts`. The mod adds no landing sites and makes no changes to the player's squad or orbital raid settings.
 
-Version 0.3.3 targets Steam build 27560714 (`0.1.0+20261220.2320.0f1964a3`). It shortens the Skid Truck’s exhausts and rear roof overhang to clear the rotating turret. Weapon reach and vehicle stats are unchanged. Hunt and Waaagh save fields keep their existing names. The game tracks launched fighters in the orbital encounter. After upgrading, check code permission and open **Ctrl+Shift+O** to see the Waaagh points, Rok status and fighter count during interception.
+Version 0.3.4 restores Waaagh progression, conquest, the Grindstone Rok, its six Snagtooth fighters and the smooth Blender models on Steam build 27638004 (`0.1.0+20261223.2324.e36e86e9`). It retains support for build 27560714. Balance, models and save fields are unchanged from 0.3.3. The game tracks launched fighters in the orbital encounter. After upgrading, check code permission and open **Ctrl+Shift+O** to see the Waaagh points, Rok status and fighter count during interception.
 
 The ships, vehicles and weapons use rounded Blender meshes and smooth shading. The Rok has a sculpted rock hull, and the Snagtooth has a bubble canopy and twin turbine intakes. The seven infantry roles wear curved armour on the game’s animated bodies. With scripts off or the prop builder unavailable, Dropnauts uses the simpler JSON models.
 
