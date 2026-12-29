@@ -102,7 +102,7 @@ export default async function setup(api){
   api.registerCampaignField('hunts',()=>null)
   if(core)api.registerCampaignField('waaagh',()=>null)
   const front=core?conquest(api,core,newFront):null
-  const board=huntBoard(!!front)
+  const board=huntBoard(api,!!front)
   const counted=new WeakSet()
   let disabled=false, lastSite=null, lastWarning=null
   function attach(c){
@@ -148,7 +148,7 @@ export default async function setup(api){
         const planet=system?.planets.find(p=>p.id===f.to)
         const place=(planet?.name||f.to)+' / '+(system?.name||f.system)
         const action=a.ship?'Intercept the Grindstone Rok over ':'Orks landed on '
-        g.alert(action+place+' • '+clock(Math.max(0,f.left-a.clock))+' • Ctrl+Shift+O','warn',9)
+        g.alert(action+place+' • '+clock(Math.max(0,f.left-a.clock))+' • '+board.shortcut,'warn',9)
         lastWarning=f
       }
       board.refresh?.(c)
@@ -205,10 +205,10 @@ export default async function setup(api){
   })
 }
 
-// A read-only companion to the Hive tracker. Only text nodes receive
-// campaign names. No keyboard action changes a save or issues an order.
-function huntBoard(warAvailable){
-  if(typeof document==='undefined')return ()=>{}
+// The board is local and read-only. Both UI versions use the same campaign
+// snapshot. The native HUD owns positioning, focus, folding and key routing.
+function huntBoard(api,warAvailable){
+  if(typeof document==='undefined')return Object.assign(()=>{},{shortcut:'Warboss hunts'})
   let c,box,rows,game,blocked=false,inFight=false,signature,summary,second
   const el=(tag,text,style)=>{
     const n=document.createElement(tag)
@@ -216,8 +216,7 @@ function huntBoard(warAvailable){
     n.style.cssText=style
     return n
   }
-  function draw(){
-    if(!box)return
+  function snapshot(){
     const local=currentHunt(game)
     const a=warAvailable&&c[warKey]
     let header='Galaxy war unavailable on this build. Local hunts are active.'
@@ -244,7 +243,6 @@ function huntBoard(warAvailable){
         else if(carrier?.sys?.hangar===0)header+='  ·  Hangar disabled'
       }
     }
-    if(summary.textContent!==header)summary.textContent=header
     const data=c[field].map(h=>{
       const s=c.systems.find(s=>s.id===h.system)
       const location=s?.name||s?.short||h.system
@@ -254,6 +252,52 @@ function huntBoard(warAvailable){
         h.kills+' / '+limits[h.stage]+' Rivetjaw kills'
       return [location+(h.roaming?'  ·  Roaming':''),h.name,status,progress,h===local,h.defeated]
     })
+    return {header,data}
+  }
+  const groundTip='Hold orbit over the target to intercept the Rok. On the ground, five kills call the gun mob. Twelve draw out the boss. Kill him to free his conquests in the system.'
+  const flightTip='The Rok launches Snagtooths in pairs, up to '+fighterCap+' at once. Disable its hangar to stop replacements.'
+  const clockTip='Hunt clocks run outdoors at FOBs and settlements between waves. The Rok travels on campaign time.'
+  if(typeof api.ui?.panel==='function'&&typeof api.registerAction==='function'){
+    try{
+      const hud=api.ui.panel({
+        id:ns+':warboard',title:'Rivetjaw Orks',width:330,open:false,every:1,
+        render({esc}){
+          if(!c?.[field])return '<p>Waiting for a campaign.</p>'
+          const {header,data}=snapshot()
+          const lines=header.split('\n')
+          const status=lines.map((text,i)=>i===0?
+            '<strong class="ui-t-accent">'+esc(text)+'</strong>':esc(text)).join('<br>')
+          const fronts=data.map(([where,name,state,progress,here,done])=>
+            '<section class="mod-card"><small class="ui-t-muted">'+(here?'Here · ':'')+esc(where)+'</small>'+
+            '<br><strong>'+esc(name)+'</strong><br><span class="'+(done?'ui-t-success':'ui-t-warning')+'">'+
+            esc(state)+'</span><br>'+esc(progress)+'</section>').join('')
+          return '<h3>Waaagh!</h3><p>'+status+'</p><h3>Warboss Hunts</h3>'+
+            (fronts||'<p>No active fronts in this galaxy.</p>')+
+            '<hr><p>'+groundTip+'</p><p>'+flightTip+'</p><small class="ui-t-muted">'+clockTip+'</small>'
+        }
+      })
+      // Ctrl chords are reserved by the game on builds with action bindings.
+      const action=api.registerAction({
+        id:ns+':hunts',label:'Toggle Rivetjaw Warboss Hunts',keys:'Alt+Shift+KeyO',pad:'Orks',layers:'any',
+        run:({campaign})=>{if(c&&campaign===c)hud.toggle()}
+      })
+      const sync=(campaign,g,unavailable=false,fighting=false)=>{
+        if(campaign!==c){hud.close();c=campaign}
+        game=g
+        blocked=unavailable
+        inFight=fighting
+      }
+      sync.shortcut=action?.clash?.length?'Controls → Mods':'Alt+Shift+O'
+      return sync
+    }catch(error){
+      api.warn('Using the legacy hunt board. '+error.message)
+    }
+  }
+  // Earlier builds have no mod HUD or action registry.
+  function draw(){
+    if(!box)return
+    const {header,data}=snapshot()
+    if(summary.textContent!==header)summary.textContent=header
     const sig=JSON.stringify(data)
     if(sig===signature)return
     signature=sig
@@ -282,9 +326,9 @@ function huntBoard(warAvailable){
     summary=el('div','','white-space:pre-line;color:#ffce72;font-weight:600;font-variant-numeric:tabular-nums;margin-top:10px')
     box.append(button,el('strong','RIVETJAW ORKS','color:#c3e575;font-size:17px;letter-spacing:1px'),
       el('div','WAAAGH!   /   WARBOSS HUNTS','font-size:11px;letter-spacing:2px'),summary,rows,
-      el('div','Hold orbit over the target to intercept the Rok. On the ground, five kills call the gun mob. Twelve draw out the boss. Kill him to free his conquests in the system.',''),
-      el('div','The Rok launches Snagtooths in pairs, up to '+fighterCap+' at once. Disable its hangar to stop replacements.','margin-top:8px;color:#ffce72'),
-      el('div','Hunt clocks run outdoors at FOBs and settlements between waves. The Rok travels on campaign time.','margin-top:9px;color:#b5bfba'))
+      el('div',groundTip,''),
+      el('div',flightTip,'margin-top:8px;color:#ffce72'),
+      el('div',clockTip,'margin-top:9px;color:#b5bfba'))
     for(const k of ['pointerdown','pointerup','mousedown','mouseup','wheel','click','contextmenu'])box.addEventListener(k,ev=>ev.stopPropagation())
     document.body.append(box)
     draw()
@@ -296,6 +340,7 @@ function huntBoard(warAvailable){
     inFight=fighting
     draw()
   }
+  board.shortcut='Ctrl+Shift+O'
   board.refresh=campaign=>{
     if(!box||campaign!==c)return
     const stamp=c.encounter?'battle '+Math.floor(c.encounter.t):Math.floor(c.time)

@@ -1,4 +1,4 @@
-# Rivetjaw Orks 0.3.4
+# Rivetjaw Orks 0.3.5
 
 A hostile Dropnauts faction built around salvage crews, fast cleaver charges and a hunt for a named Warboss. Each crew welds a pair of jaws onto whatever still runs. Look for red armour, yellow shoulder plates and green triangles on the galaxy map.
 
@@ -6,7 +6,8 @@ A hostile Dropnauts faction built around salvage crews, fast cleaver charges and
 
 1. Keep a separate save from before enabling the mod. If installing from the ZIP, extract the `local.rivetjaw` folder into the directory opened by **Mods → Open mods folder**. Check for `mods/local.rivetjaw/mod.json`.
 2. Enable **Rivetjaw Orks**. Choose **Run Code** for Warboss hunts, Waaagh progression and the Grindstone Rok, then **Reload mods**. Dropnauts may ask again after an update.
-3. Load a campaign. Press **Ctrl+Shift+O** to open or close the hunt board. Choose a listed system and deploy at an outdoor FOB or settlement. The board shows the boss, kill count and countdown for each system.
+3. Load a campaign. Press **Alt+Shift+O** or choose **Orks** on the command wheel to open the hunt board. You can move, fold and close the panel. To change the shortcut, find **Toggle Rivetjaw Warboss Hunts** under **Settings → Controls → Mods**. Earlier game builds without mod panels still use **Ctrl+Shift+O**.
+4. Choose a listed system and deploy at an outdoor FOB or settlement. The board shows the boss, kill count and countdown for each system.
 
 **New campaigns** can have up to three Rivetjaw systems. The game chooses from eligible Lost, Raider and Frontier territory. The normal faction, uniforms, guns, garrisons and vehicles are data patches and work with code turned off.
 
@@ -14,7 +15,7 @@ A hostile Dropnauts faction built around salvage crews, fast cleaver charges and
 
 ## Intercepting the Grindstone Rok
 
-Hold orbit over the planet shown on **Ctrl+Shift+O** until the countdown ends. The Rok arrives alone. About ten seconds after weapons go live, two Snagtooth fighters launch from its hangar. The Rok can launch another pair every 24 seconds, up to **six active fighters**. With an intact hangar and no losses, all three pairs will be airborne within the first minute. A damaged hangar slows the cycle.
+Hold orbit over the planet shown on the hunt board until the countdown ends. The Rok arrives alone. About ten seconds after weapons go live, two Snagtooth fighters launch from its hangar. The Rok can launch another pair every 24 seconds, up to **six active fighters**. With an intact hangar and no losses, all three pairs will be airborne within the first minute. A damaged hangar slows the cycle.
 
 Each Snagtooth has 90 hull, twin guns and a fast strafing attack. Target the Rok’s **Hangar** to stop replacements. Fighters already in flight keep attacking. Destroy the Rok to stop the landing. Withdrawing while it survives lets the Orks land.
 
@@ -54,10 +55,10 @@ The two vehicles belong to regular Rivetjaw forces. The timed hunt parties trave
 
 Rivetjaw adapts the encounter clock, seeded wave rolls, boss tracking and field guide from Voraxis Hive 1.0.11. It runs independently or alongside the Hive. Its own data lives under `local.rivetjaw`, and hunt progress is stored in `mod:local.rivetjaw:hunts`. The mod adds no landing sites and makes no changes to the player's squad or orbital raid settings.
 
-Version 0.3.4 restores Waaagh progression, conquest, the Grindstone Rok, its six Snagtooth fighters and the smooth Blender models on Steam build 27638004 (`0.1.0+20261223.2324.e36e86e9`). It retains support for build 27560714. Balance, models and save fields are unchanged from 0.3.3. The game tracks launched fighters in the orbital encounter. After upgrading, check code permission and open **Ctrl+Shift+O** to see the Waaagh points, Rok status and fighter count during interception.
+Version 0.3.5 restores Waaagh progression, conquest, the Grindstone Rok, its fighters and smooth models on Steam build 27744807 (`0.1.0+20261228.2216.9efecc7e`). It keeps the previous build mappings, balance, models and campaign fields. After updating, check code permission and open the hunt board to see Waaagh points, Rok status and the fighter count during interception.
 
 The ships, vehicles and weapons use rounded Blender meshes and smooth shading. The Rok has a sculpted rock hull, and the Snagtooth has a bubble canopy and twin turbine intakes. The seven infantry roles wear curved armour on the game’s animated bodies. With scripts off or the prop builder unavailable, Dropnauts uses the simpler JSON models.
 
-Galaxy war and orbital encounters rely on private game functions. If the game module or its exports are unfamiliar, the mod skips those features and warns you. The faction data and local hunt code still load. Tactical arrivals, enemy spawning and the board also use game internals that may change. Check **Mods → Show Problems** after an update.
+Galaxy war and orbital encounters rely on private game functions. If the game module or its exports are unfamiliar, the mod skips those features and warns you. The faction data and local hunt code still load. Tactical arrivals and enemy spawning also use game internals that may change. Check **Mods → Show Problems** after an update.
 
 For co-op, everyone needs matching versions, files, mod order and script permissions. Live multiplayer and long campaign balance have yet to be tested. To return to a campaign without Rivetjaw content, disable the mod, reload and open your pre-mod save.
