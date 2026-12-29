@@ -1,4 +1,4 @@
-# Rivetjaw Orks 0.3.5
+# Rivetjaw Orks 0.3.6
 
 A hostile Dropnauts faction built around salvage crews, fast cleaver charges and a hunt for a named Warboss. Each crew welds a pair of jaws onto whatever still runs. Look for red armour, yellow shoulder plates and green triangles on the galaxy map.
 
@@ -55,7 +55,7 @@ The two vehicles belong to regular Rivetjaw forces. The timed hunt parties trave
 
 Rivetjaw adapts the encounter clock, seeded wave rolls, boss tracking and field guide from Voraxis Hive 1.0.11. It runs independently or alongside the Hive. Its own data lives under `local.rivetjaw`, and hunt progress is stored in `mod:local.rivetjaw:hunts`. The mod adds no landing sites and makes no changes to the player's squad or orbital raid settings.
 
-Version 0.3.5 restores Waaagh progression, conquest, the Grindstone Rok, its fighters and smooth models on Steam build 27744807 (`0.1.0+20261228.2216.9efecc7e`). It keeps the previous build mappings, balance, models and campaign fields. After updating, check code permission and open the hunt board to see Waaagh points, Rok status and the fighter count during interception.
+Version 0.3.6 restores Waaagh progression, conquest, the Grindstone Rok, its fighters and smooth models on Steam build 27749666 (`0.1.0+20261229.0325.d04f608e`). It keeps the previous build mappings, balance, models and campaign fields. After updating, check code permission and open the hunt board to see Waaagh points, Rok status and the fighter count during interception.
 
 The ships, vehicles and weapons use rounded Blender meshes and smooth shading. The Rok has a sculpted rock hull, and the Snagtooth has a bubble canopy and twin turbine intakes. The seven infantry roles wear curved armour on the game’s animated bodies. With scripts off or the prop builder unavailable, Dropnauts uses the simpler JSON models.
 

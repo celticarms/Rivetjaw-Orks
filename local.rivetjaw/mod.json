@@ -1,7 +1,7 @@
 {
   "id": "local.rivetjaw",
   "name": "Rivetjaw Orks",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "api": 2,
   "requires": {
     "api": 2,
